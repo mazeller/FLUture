@@ -1,208 +1,196 @@
 <?php
 require 'autoload.php';
-$theme = new Sample\Theme('');
-$scripts = $theme->getOption('head_script');
-$scripts["file"] = array("/js/jquery.min.js","/js/jquery-ui.min.js","/js/c3.min.js","/js/d3.v3.min.js","/js/dataloader.js","/js/jQDateRangeSlider-withRuler-min.js","js/drawgraphflu.js","//cdnjs.cloudflare.com/ajax/libs/d3/3.5.3/d3.min.js","//cdnjs.cloudflare.com/ajax/libs/topojson/1.6.9/topojson.min.js","/js/datamaps.usa.min.js");
-$theme->setOption('head_script',$scripts,true);
-$theme->addStyle('{{asset_path}}/css/c3.min.css');
-$theme->addStyle('{{asset_path}}/css/jquery-ui.css');
-$theme->addStyle('{{asset_path}}/css/iThing-min.css');
-
-$theme->addStyle(<<<CSS
-.legend i {
+$theme = new IowaStateTheme\Theme('View');
+$theme->addJSFiles(['/js/jquery.min.js','/js/jquery-ui.min.js','/js/c3.min.js','/js/d3.v3.min.js','/js/dataloader.js','/js/jQDateRangeSlider-withRuler-min.js','js/drawgraphflu.js','/js/topojson.min.js','/js/datamaps.usa.min.js']);
+$theme->addCSSFiles(['{{asset_path}}/css/c3.min.css']);
+$theme->addCSSFiles(['{{asset_path}}/css/jquery-ui.css']);
+$theme->addCSSFiles(['{{asset_path}}/css/iThing-min.css']);
+$theme->addCSSInline(<<<CSS
+.legend i{
     width: 18px;
     height: 18px;
     float: left;
     margin-right: 8px;
 }
-CSS
-, 'style');
-$theme->drawHeader();
-?>
-<style>
-svg {
+svg{
 	overflow: hidden;
-    	margin-left: -50px;
-    	margin-top: -20px;
+	margin-left: -50px;
+	margin-top: -20px;
 }
-g.datamaps-subunits {
+g.datamaps-subunits{
 	transform: scale(1.05);
 }
-g.labels {
+g.labels{
 	transform: scale(1.05);
+	pointer-events: none;
 }
-#map {
+#map{
 	height: 500px;
 	position: relative;
 	padding: 0;
 	top: 0px;
 	left: 0px;
 }
-
-fieldset {
+fieldset{
 	font-size: 0px;
-	padding: 8px;	
+	padding: 8px;
 }
-.select-bar {
+.select-bar{
 	width: 160px;
 	display: inline-block;
 	padding: 0;
 	margin: 0;
 	font-size: 14px;
 }
-select {
-	font-size; 14px;
+select{
+	font-size: 14px;
 	width: 145px;
 	height: 86.93px;
 }
-.btn-bar {
-	width: 60px; 
+.btn-bar{
+	width: 60px;
 	display: inline-block;
-	position: relative; 
+	position: relative;
 	bottom: 18px;
 }
-.btn {
+.btn{
 	width: 45px;
 	background-color: #555555;
-  	color: white;
-  	border: 2px solid #555555;
+	color: white;
+	border: 2px solid #555555;
 	font-size: 14px;
 	padding: 0;
 }
-
-.btn:hover {
-  	background-color: white;
-  	color: black;
-  	border: 2px solid #555555;
+.btn:hover{
+	background-color: white;
+	color: black;
+	border: 2px solid #555555;
 }
-
-.button1 {
+.button1{
 	width: 80px;
-  	background-color: #008CBA;
-  	color: white;
-	border: 2px solid #008CBA;
+	background-color: #008cba;
+	color: white;
+	border: 2px solid #008cba;
 	font-size: 14px;
 }
-
-.button1:hover {
-	background-color: white; 
-	color: black; 
-	border: 2px solid #008CBA;
+.button1:hover{
+	background-color: white;
+	color: black;
+	border: 2px solid #008cba;
 }
-
-.button2 {
+.button2{
 	width: 80px;
-  	background-color: #f44336; 
-  	color: white; 
-  	border: 2px solid #f44336;
+	background-color: #f44336;
+	color: white;
+	border: 2px solid #f44336;
 	font-size: 14px;
 }
-
-.button2:hover {
-  	background-color: white; 
-  	color: black; 
-  	border: 2px solid #f44336;
+.button2:hover{
+	background-color: white;
+	color: black;
+	border: 2px solid #f44336;
 }
-
-h2 {
+h2{
 	word-wrap: break-word;
 }
-
-.hoverinfo table {
-    display: table-row-group;
-    vertical-align: middle;
-    margin: 0px 0x 0px 0px;
-    border-spacing: 0px;
-    border-collapse: collapse;
+.hoverinfo table{
+	display: table-row-group;
+	vertical-align: middle;
+	margin: 0px 0px 0px 0px;
+	border-spacing: 0px;
+	border-collapse: collapse;
 }
-
-thead {
-    background-color: #aaa;
-    font-size: 14px;
-    text-align: left;
-    color: #FFF;
-    //vertical-align: inherit;
-    //font-weight: bold;
+thead{
+	background-color: #aaa;
+	font-size: 14px;
+	text-align: left;
+	color: #fff;
+	vertical-align: inherit;
+	font-weight: bold;
 }
-
-table tr td {
-    border-right: 1px dotted #aaa;
-    border-bottom: 1px solid #aaa;
+table tr td{
+	border-right: 1px dotted #aaa;
+	border-bottom: 1px solid #aaa;
 }
-
-table tr td:last-child {
-    border-right: 0;
+table tr td:last-child{
+	border-right: 0;
 }
-
-table tr:last-child td {
-    border-bottom: 0;
+table tr:last-child td{
+	border-bottom: 0;
 }
-</style>
+path.datamaps-subunit:hover {
+    fill: #FC8D59 !important;
+    stroke-width: 3px !important;
+    stroke: #bada55 !important;
+}
+CSS
+, 'style');
+$theme->drawHeader();
+?>
+<html>
+	<body>
+		<h2 id="chartTitle"></h2>
+		<div style="float: right; position:absolute;z-index:10;background:#FFFFFF;opacity:0.7;" class="legend">
+        		<i style="background:#009999"></i><b id="p1"> &gt; 0%</b><br>
+        		<i style="background:#148f8a"></i><b id="p2"> &gt; 14%</b><br>
+       			<i style="background:#338073"></i><b id="p3"> &gt; 28%</b><br>
+		        <i style="background:#52705c"></i><b id="p4"> &gt; 42%</b><br>
+		        <i style="background:#706145"></i><b id="p5"> &gt; 56%</b><br>
+		        <i style="background:#8f522e"></i><b id="p6"> &gt; 71%</b><br>
+		        <i style="background:#ad4217"></i><b id="p7"> &gt; 85%</b><br>
+		        <i style="background:#CC3300"></i><b id="p8"> &gt; 99%</b>
+		</div>
 
-<body>
-<h2 id="chartTitle"></h2>
-<div style="float: right; position:absolute;z-index:10;background:#FFFFFF;opacity:0.7;" class="legend">
-        <i style="background:#009999"></i><b id="p1"> &gt; 0%</b><br>
-        <i style="background:#148f8a"></i><b id="p2"> &gt; 14%</b><br>
-        <i style="background:#338073"></i><b id="p3"> &gt; 28%</b><br>
-        <i style="background:#52705c"></i><b id="p4"> &gt; 42%</b><br>
-        <i style="background:#706145"></i><b id="p5"> &gt; 56%</b><br>
-        <i style="background:#8f522e"></i><b id="p6"> &gt; 71%</b><br>
-        <i style="background:#ad4217"></i><b id="p7"> &gt; 85%</b><br>
-        <i style="background:#CC3300"></i><b id="p8"> &gt; 99%</b>
-</div>
+		<div id="map"></div>
 
-<div id="map"></div>
+		<div id="slider"></div>
+		<div>
+        		<fieldset>
+        		<legend style="font-size: 14px;">Options</legend>
+			<div style="font-size: 14px;">
+        			<a href="about.php#variable-info">Description of Variables</a>
+			</div>
+			<div class="select-bar" style="width: 200px;">
+                		<b>Variables</b><br>
+		                <select id='variables' size="5">
+                		        <option value="cases">Positive Cases</option>
+		                        <option value="age_days">Age</option>
+                		        <option value="diag_code">Bacterial Coinfection</option>
+		                        <option value="testing_facility">Data Source</option>
+                		        <option value="ha_clade">HA Clade</option>
+		                        <option value="h1_clade">H1 Clade</option>
+                		        <option value="h3_clade">H3 Clade</option>
+		                        <option value="na_clade">NA Clade</option>
+                		        <option value="sequence_specimen">Sequence Specimen</option>
+		                        <option value="pcr_specimen">PCR Specimen</option>
+                		        <option value="subtype">Subtype</option>
+		                        <option value="weight_pounds">Weight</option>
+                		</select>
+			</div>
+			<div class="select-bar">
+               			<b>Categories</b><br>
+		                <select id='categories' multiple="multiple">
+                		        <option></option>
+		                </select>
+			</div>
+			<div class="btn-bar">
+				<span id="add"><input type="button" class="btn" value=">>"></span><br />
+				<br>
+				<span id="remove"><input type="button" class="btn" value="<<"></span>
+			</div>
+			<div class="select-bar">
+                		<b>Categories Shown</b><br>
+		  		<select id="shown" multiple="multiple">
+    					<option></option>
+		  		</select>
+			</div>
+			</fieldset>
+		</div>
 
-<div id="slider"></div>
-<div>
-        <fieldset>
-        <legend style="font-size: 14px;">Options</legend>
-	<div style="font-size: 14px;">
-        	<a href="about.php#variable-info">Description of Variables</a>
-	</div>
-	<div class="select-bar" style="width: 200px;">
-                <b>Variables</b><br>
-                <select id='variables' size="5">
-                        <option value="cases">Positive Cases</option>
-                        <option value="age_days">Age</option>
-                        <option value="diag_code">Bacterial Coinfection</option>
-                        <option value="testing_facility">Data Source</option>
-                        <option value="ha_clade">HA Clade</option>
-                        <option value="h1_clade">H1 Clade</option>
-                        <option value="h3_clade">H3 Clade</option>
-                        <option value="na_clade">NA Clade</option>
-                        <option value="sequence_specimen">Sequence Specimen</option>
-                        <option value="pcr_specimen">PCR Specimen</option>
-                        <option value="subtype">Subtype</option>
-                        <option value="weight_pounds">Weight</option>
-                </select>
-	</div>
-	<div class="select-bar">
-                <b>Categories</b><br>
-                <select id='categories' multiple="multiple">
-                        <option></option>
-                </select>
-	</div>
-	<div class="btn-bar">
-		<span id="add"><input type="button" class="btn" value=">>"></span><br />
-		<br>
-		<span id="remove"><input type="button" class="btn" value="<<"></span>
-	</div>
-	<div class="select-bar">
-                <b>Categories Shown</b><br>
-  		<SELECT id="shown" multiple="multiple">
-    			<OPTION></OPTION>
-  		</SELECT>
-	</div>
-	</fieldset>
-</div>
-
-<div><a href="javascript:;" id="grabData">Download Graph Data</a></div>
-<div id="dataTable"></div>
-</body>
+		<div><a href="javascript:;" id="grabData">Download Graph Data</a></div>
+		<div id="dataTable"></div>
+	</body>
 </html>
-
 
 <script type="text/javascript">
 //Page load
@@ -277,7 +265,9 @@ var containerh = $('#map').height();
 var map = new Datamap({
   element: document.getElementById('map'),
   geographyConfig: {
-    highlightBorderColor: '#bada55',
+  highlightOnHover: false,
+  popupOnHover: true,
+  // highlightBorderColor: '#bada55',
    popupTemplate: function(geography, data) {
       if (data.freq == undefined || data.freq == 0) {return "";}
 
@@ -314,8 +304,20 @@ var map = new Datamap({
       hover_text = '<div class="hoverinfo"><table>' + title + table + '</table></div>';  
       return hover_text;
     },
-    highlightBorderWidth: 3
-  },
+   /* highlightBorderWidth: 3,
+    onMouseOver: function(geo, data){
+	    d3.selectAll('.datamaps-subunit').classed('hover', false);
+	    d3.select(d3.event.target || this).classed('hover', true);
+    },
+    onMouseOut: function(geo, data){
+	    if(Object.keys(defaultMapData).length){
+		   map.updateChoropleth(defaultMapData, {reset: true});
+	    }
+	    else{
+		    d3.selectAll('.datamaps-subunit').classed('hover', false);
+	    }
+}*/ 
+}, 
   scope: 'usa',
   width: containerw,
   height: containerh,
@@ -502,10 +504,10 @@ function parse(requestData) {
 			}
                 } else {
 			tempFreq = 1;
-		}
-                states = arrayUnique(states.concat(data[i].site_state));
-
-                //Init if property is not present
+		}	
+		states = arrayUnique(states.concat(data[i].site_state));
+		
+		//Init if property is not present
                 if (!tempData.hasOwnProperty(data[i].site_state)) {
                         tempData[data[i].site_state] = {};
 			tempData[data[i].site_state].freq = 0;
@@ -561,14 +563,13 @@ function parse(requestData) {
                 	$("#p5").text("> " + parseInt(max*0.568));
                 	$("#p6").text("> " + parseInt(max*0.71));
                 	$("#p7").text("> " + parseInt(max*0.852));
-                	$("#p8").text("> " + parseInt(max*0.99));
+			$("#p8").text("> " + parseInt(max*0.99));
 		}
 	}
 
 	if (Object.getOwnPropertyNames(defaultMapData).length === 0 && variable == "cases")
         	defaultMapData = tempData;
-
-	map.updateChoropleth(tempData, {reset: true})
+	map.updateChoropleth(tempData, {reset: true});
 
         //Sort and draw tae
         fluStates = Object.keys(tempData);
